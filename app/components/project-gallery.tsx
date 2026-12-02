@@ -8,7 +8,28 @@ import { ProjectPreviewDialog } from "./project-preview-dialog";
 
 function ProjectCard({ project, onPreview }: { project: Project; onPreview: (project: Project) => void }) {
   return (
-    <article className="project-card">
+    <article
+      className="project-card"
+      role="button"
+      tabIndex={0}
+      aria-label={`${project.name} のプレビューを開く`}
+      aria-haspopup="dialog"
+      onClick={() => onPreview(project)}
+      onKeyDown={(event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          onPreview(project);
+        } else if (event.key === " ") {
+          event.preventDefault();
+        }
+      }}
+      onKeyUp={(event) => {
+        if (event.key === " ") {
+          event.preventDefault();
+          onPreview(project);
+        }
+      }}
+    >
       <div className="project-preview" style={{ backgroundColor: project.cover.backgroundColor }}>
         {project.cover.backgroundImage && (
           <Image
@@ -27,18 +48,12 @@ function ProjectCard({ project, onPreview }: { project: Project; onPreview: (pro
           sizes="(max-width: 620px) 100vw, (max-width: 900px) 50vw, 33vw"
         />
         <p className="project-preview__number">{project.number}</p>
-        <button
-          className="project-preview__play"
-          onClick={() => onPreview(project)}
-          type="button"
-          aria-label={`${project.name} のプレビューを開く`}
-          aria-haspopup="dialog"
-        >
+        <span className="project-preview__play" aria-hidden="true">
           <span className="project-preview__label">PLAY PREVIEW</span>
           <span className="project-preview__button" aria-hidden="true">
             <PreviewPlayIcon />
           </span>
-        </button>
+        </span>
       </div>
       <h3 className="project-card__title">{project.name}</h3>
     </article>
